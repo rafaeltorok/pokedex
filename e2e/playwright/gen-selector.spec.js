@@ -1,6 +1,9 @@
 // Playwright dependencies
 import { test, describe, expect, beforeEach } from "@playwright/test";
 
+// Helper functions
+import assertSelectedGeneration from "./helpers/assertSelectedGeneration";
+
 // Tests
 describe("Generation selector", () => {
   beforeEach(async ({ page }) => {
@@ -58,49 +61,49 @@ describe("Generation selector", () => {
   test("selecting Johto should display the Generation II Pokémon", async ({
     page,
   }) => {
-    const genSelector = page.getByRole("combobox", {
-      name: /generation selector/i,
-    });
-
-    // Select the correct region from the select menu
-    await genSelector.selectOption("Gen II - Johto");
-
-    // Assert the starters are being correctly displayed
-    await expect(page.getByRole("link", { name: /chikorita/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /cyndaquil/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /totodile/i })).toBeVisible();
+    await assertSelectedGeneration(page, "Gen II - Johto", ["chikorita", "cyndaquil", "totodile"]);
   });
 
   test("selecting Hoenn should display the Generation III Pokémon", async ({
     page,
   }) => {
-    const genSelector = page.getByRole("combobox", {
-      name: /generation selector/i,
-    });
-
-    // Select the correct region from the select menu
-    await genSelector.selectOption("Gen III - Hoenn");
-
-    // Assert the starters are being correctly displayed
-    await expect(page.getByRole("link", { name: /treecko/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /torchic/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /mudkip/i })).toBeVisible();
+    await assertSelectedGeneration(page, "Gen III - Hoenn", ["treecko", "torchic", "mudkip"]);
   });
 
   test("selecting Sinnoh should display the Generation IV Pokémon", async ({
     page,
   }) => {
-    const genSelector = page.getByRole("combobox", {
-      name: /generation selector/i,
-    });
+    await assertSelectedGeneration(page, "Gen IV - Sinnoh", ["turtwig", "chimchar", "piplup"]);
+  });
 
-    // Select the correct region from the select menu
-    await genSelector.selectOption("Gen IV - Sinnoh");
+  test("selecting Unova should display the Generation V Pokémon", async ({
+    page,
+  }) => {
+    await assertSelectedGeneration(page, "Gen V - Unova", ["snivy", "tepig", "oshawott"]);
+  });
 
-    // Assert the starters are being correctly displayed
-    await expect(page.getByRole("link", { name: /turtwig/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /chimchar/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /piplup/i })).toBeVisible();
+  test("selecting Kalos should display the Generation VI Pokémon", async ({
+    page,
+  }) => {
+    await assertSelectedGeneration(page, "Gen VI - Kalos", ["chespin", "fennekin", "froakie"]);
+  });
+
+  test("selecting Alola should display the Generation VII Pokémon", async ({
+    page,
+  }) => {
+    await assertSelectedGeneration(page, "Gen VII - Alola", ["rowlet", "litten", "popplio"]);
+  });
+
+  test("selecting Galar should display the Generation VIII Pokémon", async ({
+    page,
+  }) => {
+    await assertSelectedGeneration(page, "Gen VIII - Galar", ["grookey", "scorbunny", "sobble"]);
+  });
+
+  test("selecting Paldea should display the Generation IX Pokémon", async ({
+    page,
+  }) => {
+    await assertSelectedGeneration(page, "Gen IX - Paldea", ["sprigatito", "fuecoco", "quaxly"]);
   });
 
   test("choosing a generation and then selecting another should correctly update the list", async ({
