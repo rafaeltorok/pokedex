@@ -23,7 +23,7 @@ Project part of the CI/CD module for the Full Stack Open course by MOOC Finland.
 
 ### Features
 
-- Each list contains the Pokémon from the first four generations (Kanto, Johto, Hoenn and Sinnoh).
+- The app contains the Pokémon generations I to IX (Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar and Paldea).
 
 - Search by any Pokémon based on their names.
 
