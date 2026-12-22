@@ -23,6 +23,8 @@
 }
 
 .list-item-name {
+  overflow: auto;
+  scrollbar-width: none;
   position: absolute;
   color: yellow;
   bottom: 0;
